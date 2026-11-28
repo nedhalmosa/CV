@@ -295,6 +295,30 @@ footer p{margin:4px 0;font-family:var(--mono);font-size:11.8px;color:var(--dim)}
 .cfx{--c-before:var(--amber);--c-after:var(--lime);--c-dim:var(--dim);--c-line:var(--line);--c-panel:var(--panel);--c-h:200px;margin-top:12px;border-radius:10px}
 .cfx figcaption b{color:#fff}
 
+
+@media print{
+@page{size:A4;margin:13mm 11mm}
+:root{--bg:#fff;--panel:#fff;--line:#c6cfd7;--lime:#2f6a12;--cyan:#13607f;--txt:#0f1419;--dim:#4c5760}
+html,body{background:#fff!important;color:#0f1419!important}
+*{box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+*::before,*::after{background-image:none!important}
+body::before,body::after,.hero::before,.hero::after,#main::before,#main::after{display:none!important}
+.top,.cursor{display:none!important}
+.rv{opacity:1!important;transform:none!important}
+.wrap{max-width:none!important;padding:0!important}
+.avatar{filter:none!important;width:130px!important;height:130px!important}
+.cfx-bar{height:var(--h)!important}
+.mchip,.tg{background:#f4f7f9!important;border-color:#c6cfd7!important;color:#13607f!important}
+a{color:#13607f!important;text-decoration:none!important}
+h1,h2,h3,h4,th,td,.ring b{color:#0f1419!important}
+.ring svg text{fill:#0f1419!important}
+.ring svg circle:first-child{stroke:#e0e6ec!important}
+.jh,.scope{background:#f4f7f9!important;border-color:#c6cfd7!important}
+.job .jb{display:block!important;max-height:none!important;overflow:visible!important}
+section,.panel,.comp,.kpi,.grp,figure{break-inside:avoid;page-break-inside:avoid}
+h1,h2,h3,h4{break-after:avoid;page-break-after:avoid}
+footer{border-top:1px solid #c6cfd7}
+}
 </style>
 </head>
 <body>
@@ -1237,5 +1261,7 @@ function initCostChart(animate){
 
 
 </script>
+
+<script>window.addEventListener("beforeprint",function(){document.querySelectorAll(".rv").forEach(function(e){e.classList.add("in")});document.querySelectorAll(".job").forEach(function(e){e.classList.add("open")});var en=document.body.classList.contains("en");document.querySelectorAll(".cfx-val").forEach(function(v){var t=v.getAttribute("data-to");if(t)v.textContent=t+(en?"K":" ألف")})});</script>
 </body>
 </html>
