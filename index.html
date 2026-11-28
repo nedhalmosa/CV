@@ -1129,7 +1129,6 @@ function render(){
       return '<li><span class="idx">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+
         esc(t(a.title).replace(/:$/,''))+'</h3><p>'+esc(t(a.body))+'</p></div></li>'; }).join('') +
     '</ul></div></div>';
-  var s2=sec('highlights','02', t(CV.sections[1]), t(CV.banners[0].p), stats+costChartHTML()+ach);
 
   /* الخبرة */
   var jobs=CV.roles.map(function(r,i){
@@ -1141,20 +1140,20 @@ function render(){
       '<div class="jb">'+ (r.scope?'<p class="scope">'+esc(t(r.scope))+'</p>':'') +
         r.groups.map(groupHTML).join('') +
       '</div></div>'; }).join('');
-  var s3=sec('experience','03', t(CV.sections[2]), '', jobs);
+  var s3=sec('experience','02', t(CV.sections[2]), '', jobs);
 
   /* الكفاءات */
   var mods='<div class="mods">'+ CV.competencies.map(function(c){
     return '<div class="mod"><h3>'+esc(t(c.title))+'</h3><div class="tags">'+
       c.chips.map(function(x){ return '<span class="tg">'+esc(t(x))+'</span>'; }).join('')+'</div></div>'; }).join('') +'</div>';
-  var s4=sec('skills','04', t(CV.sections[3]), '', mods);
+  var s4=sec('skills','03', t(CV.sections[3]), '', mods);
 
   /* التعليم */
   var edu='<div class="panel"><div class="pb" style="padding:18px 4px"><table class="tbl"><thead><tr>'+
     CV.eduHead.map(function(h){ return '<th>'+esc(t(h))+'</th>'; }).join('')+'</tr></thead><tbody>'+
     CV.education.map(function(r){ return '<tr>'+r.map(function(c){ return '<td>'+esc(t(c))+'</td>'; }).join('')+'</tr>'; }).join('')+
     '</tbody></table></div></div>';
-  var s5=sec('education','05', t(CV.sections[4]), '', edu);
+  var s5=sec('education','04', t(CV.sections[4]), '', edu);
 
   /* اللغات */
   var R=46, C=2*Math.PI*R;
@@ -1165,7 +1164,7 @@ function render(){
       '<circle class="fgc" cx="56" cy="56" r="'+R+'" style="stroke-dasharray:'+C.toFixed(1)+';"></circle>'+
       '<text class="pct" x="56" y="63" text-anchor="middle">'+pct+'%</text></svg>'+
       '<b>'+esc(t(l.name))+'</b><span>'+esc(t(l.level))+'</span></div>'; }).join('') +'</div></div></div>';
-  var s6=sec('languages','06', t(CV.sections[5]), '', rings);
+  var s6=sec('languages','05', t(CV.sections[5]), '', rings);
 
   /* التواصل */
   var c=CV.contact;
@@ -1176,9 +1175,9 @@ function render(){
   var conn='<div class="conn">'+ items.map(function(i){
     return '<a href="'+i[3]+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24">'+ICON[i[0]]+'</svg>'+
       '<span><b>'+esc(i[1])+'</b><span>'+esc(i[2])+'</span></span></a>'; }).join('') +'</div>';
-  var s7=sec('contact','07', t(CV.sections[6]), '', conn);
+  var s7=sec('contact','06', t(CV.sections[6]), '', conn);
 
-  m.innerHTML = hero+s1+s2+s3+s4+s5+s6+s7+
+  m.innerHTML = hero+s1+s3+s4+s5+s6+s7+
     '<footer><span class="logo">nmm<span>.cv</span></span>'+
     '<p>'+(L==='ar'?'آخر تحديث: ':'last updated: ')+esc(t(CV.updated))+'</p>'+
     '<p>© '+new Date().getFullYear()+' '+esc(CV.name.en)+'</p></footer>';
