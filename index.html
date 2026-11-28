@@ -1293,7 +1293,7 @@ var tst=document.createElement('div');tst.id='tst';B.appendChild(tst);var tt;
 function toast(m){tst.textContent=m;tst.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){tst.classList.remove('on')},2200)}
 function copy(s){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(s);var t=document.createElement('textarea');t.value=s;B.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}B.removeChild(t);return Promise.resolve()}
 var MAIN=document.getElementById('main');
-MAIN.addEventListener('click',function(e){var n=e.target.closest?e.target.closest('.sechead .n'):null;if(!n)return;var s=n.closest('section[id]');if(!s)return;var u=location.origin+location.pathname+'#'+s.id;history.replaceState(null,'','#'+s.id);copy(u).then(function(){toast(en()?'Section link copied':'تم نسخ رابط القسم')})});
+MAIN.addEventListener('click',function(e){var n=e.target.closest?e.target.closest('.sechead .n'):null;if(!n)return;var s=n.closest('section[id]');if(!s)return;var u=location.origin+location.pathname+'#'+s.id;history.replaceState(null,'','#'+s.id);var dn=function(){toast(en()?'Section link copied':'تم نسخ رابط القسم'))};copy(u).then(dn,dn)});
 function jump(){var h=location.hash;if(h.length>1){var el=document.querySelector(h);if(el)el.scrollIntoView()}}
 addEventListener('hashchange',jump);setTimeout(jump,350);
 function vcf(){var C=CV.contact,E=en();
